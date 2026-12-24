@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run the application at http://127.0.0.1:8000 with sample data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+scripts/db
+uv run manage.py migrate --verbosity 0
+uv run manage.py seed_demo
+exec uv run manage.py runserver "${1:-127.0.0.1:8000}"

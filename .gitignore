@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+# Screenshots and results from the last check
+.verify/
+test-results/
+# Source material stays out of the repository
+*.docx
+*.zip
