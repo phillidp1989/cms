@@ -1,0 +1,26 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - Curriculum Management System</title>
+  <link rel="icon" href="{% static 'icon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <div class="page bar">
+      <a class="name" href="{% url 'home' %}">Curriculum Management System</a>
+      {% if user.is_authenticated %}
+      <form class="account" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <span>{% firstof user.get_full_name user.username %}</span>
+        <button class="quiet">Sign out</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">{% block main %}{% endblock %}</main>
+</body>
+</html>

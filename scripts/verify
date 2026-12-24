@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Every check a change must pass. GitHub runs this same script on each pull request.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+scripts/db
+uv run ruff check .
+uv run ruff format --check .
+uv run manage.py makemigrations --check --dry-run
+CMS_SECRET_KEY="$(uv run python -c 'import secrets; print(secrets.token_urlsafe(64))')" \
+  CMS_ALLOWED_HOSTS=example.org CMS_DB_NAME=cms CMS_DB_USER=cms CMS_DB_PASSWORD=cms CMS_DB_HOST=127.0.0.1 \
+  uv run manage.py check --deploy --fail-level WARNING --settings config.settings
+uv run pytest "$@"
